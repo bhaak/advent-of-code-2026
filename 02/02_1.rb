@@ -26,27 +26,27 @@ def distance(program)
   sum
 end
 
-assert_equal("distance(o) = 1", 1, distance("o"))
-assert_equal("distance(y) = 2", 2, distance("y"))
-assert_equal('distance(g) = 3', 3, distance('g'))
-assert_equal('distance(b) = 4', 4, distance('b'))
-assert_equal('distance(v) = 5', 5, distance('v'))
-assert_equal('distance(r) = 6', 6, distance('r'))
-assert_equal('distance(rr) = 12', 12, distance('rr'))
+assert_equal("distance('o')", 1)
+assert_equal("distance('y')", 2)
+assert_equal("distance('g')", 3)
+assert_equal("distance('b')", 4)
+assert_equal("distance('v')", 5)
+assert_equal("distance('r')", 6)
+assert_equal("distance('rr')", 12)
 
 if $PROGRAM_NAME == __FILE__
   route = File.read("02_input", chomp: true)
 
-  assert_equal("distance(roygbv) = 11", 11, distance("roygbv"))
-  assert_equal("distance(vbgyor) = 30", 30, distance("vbgyor"))
-  assert_equal("distance(vvvvvv) = 35", 35, distance("vvvvvv"))
+  assert_equal("distance('roygbv')", 11)
+  assert_equal("distance('vbgyor')", 30)
+  assert_equal("distance('vvvvvv')", 35)
 
-  assert_equal("distance(o) = 1", 1, distance("o"))
-  assert_equal("distance(ob) = 4", 4, distance("ob"))
-  assert_equal("distance(obb) = 10", 10, distance("obb"))
-  assert_equal("distance(obbv) = 11", 11, distance("obbv"))
-  assert_equal("distance(obbv) = 11", 11, distance("obbv"))
-  assert_equal("distance(obbvb) = 16", 16, distance("obbvb"))
+  assert_equal("distance('o')", 1)
+  assert_equal("distance('ob')", 4)
+  assert_equal("distance('obb')", 10)
+  assert_equal("distance('obbv')", 11)
+  assert_equal("distance('obbv')", 11)
+  assert_equal("distance('obbvb')", 16)
 
   puts "result: #{distance(route)}"
 end
