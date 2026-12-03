@@ -95,3 +95,74 @@ $test_square_30_01 = <<DATA
 #####
 DATA
 
+$test_square_rotated_1_01 = <<DATA
+#...#
+.....
+.....
+.....
+#...#
+DATA
+
+$test_square_rotated_1_02 = <<DATA
+.#...
+....#
+.....
+#....
+...#.
+DATA
+
+$test_square_rotated_1_03 = <<DATA
+..#..
+.....
+#...#
+.....
+..#..
+DATA
+
+$test_square_rotated_1_04 = <<DATA
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....
+DATA
+
+$test_square_rotated_6_01 = <<DATA
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#
+DATA
+
+$test_square_rotated_6_02 = <<DATA
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..
+DATA
+
+$test_square_rotated_5_01 = <<DATA
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+DATA
+
+$test_square_rotated_196_01 = <<DATA
+#######
+#######
+#######
+#######
+#######
+#######
+#######
+DATA
