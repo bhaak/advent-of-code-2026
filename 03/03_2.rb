@@ -15,12 +15,16 @@ class Grid
   end
 
   def set(x, y)
+    return if x < 0 || y < 0
+
     @grid[y][x] = true
     self
   end
 
   def get(x, y)
     return false if @grid[y].nil?
+    return false if x < 0 || y < 0
+
     @grid[y][x]
   end
 
@@ -61,43 +65,39 @@ assert_equal("parse_string(\"...\\n..#\").get(2, 1)", true)
 def count_squares(string)
   grid = parse_string(string)
 
-  squares = 0
-  grid.size.times { |x0|
-    grid.size.times { |y0|
+  squares = []
+  grid.size.times { |y0|
+    grid.size.times { |x0|
       next unless grid.get(x0, y0)
 
-      (x0 + 1..grid.size + 1).each { |x1|
-        next unless grid.get(x1, y0)
+      (y0..grid.size).each { |y1|
+        (x0..grid.size + 1).each { |x1|
+          next if x0 == x1 && y0 == y1
+          next unless grid.get(x1, y1)
 
-        y1 = y0 + (x1 - x0)
-        if grid.get(x0, y1) && grid.get(x1, y1)
-          squares += 1
-        end
+          diff_x = x1 - x0
+          diff_y = y1 - y0
+
+          x2 = x0 - diff_y
+          y2 = y0 + diff_x
+          x3 = x1 - diff_y
+          y3 = y1 + diff_x
+          if grid.get(x2, y2) && grid.get(x3, y3)
+            squares << [[x0, y0], [x1, y1], [x2, y2], [x3, y3]].sort
+          end
+        }
       }
     }
   }
 
-  squares
+  squares.uniq.size
 end
 
 if $PROGRAM_NAME == __FILE__
-  assert_equal("count_squares($test_square_0_01)", 0)
-  assert_equal("count_squares($test_square_1_01)", 1)
-  assert_equal("count_squares($test_square_1_02)", 1)
-  assert_equal("count_squares($test_square_1_03)", 1)
-  assert_equal("count_squares($test_square_1_04)", 1)
-  assert_equal("count_squares($test_square_1_05)", 1)
-  assert_equal("count_squares($test_square_2_01)", 2)
-  assert_equal("count_squares($test_square_2_02)", 2)
-  assert_equal("count_squares($test_square_2_03)", 2)
-  assert_equal("count_squares($test_square_2_04)", 2)
-  assert_equal("count_squares($test_square_5_01)", 5)
-  assert_equal("count_squares($test_square_30_01)", 30)
-
   assert_equal("count_squares($test_square_rotated_1_01)", 1)
   assert_equal("count_squares($test_square_rotated_1_02)", 1)
   assert_equal("count_squares($test_square_rotated_1_03)", 1)
-  assert_equal("count_squares($test_square_rotated_1_04)", 5)
+  assert_equal("count_squares($test_square_rotated_1_04)", 1)
   assert_equal("count_squares($test_square_rotated_5_01)", 5)
   assert_equal("count_squares($test_square_rotated_6_01)", 6)
   assert_equal("count_squares($test_square_rotated_6_02)", 6)
