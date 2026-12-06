@@ -17,11 +17,10 @@ OPS = [
 class Microwave
   def initialize(value = 0)
     @value = value.to_s
-    @base = 10
   end
 
   def to_i
-    @value.to_i(@base)
+    @value.to_i
   end
 
   def to_s
@@ -34,36 +33,31 @@ class Microwave
   end
 
   def octal
-    old_base = @base
-    @base = 8
-    @value = @value.to_i(old_base).to_s(@base)
+    @value = @value.to_i.to_s(8)
     self
   end
 
-  def push_1
-    @value = @value + '1'
+  def push_x(x)
+    @value = (@value.to_i * 10 + x).to_s
     self
   end
+  def push_1 = push_x(1)
+  def push_8 = push_x(8)
+  def push_9 = push_x(9)
 
-  def push_8
-    @value = (@value.to_i(@base) * @base + 8).to_s(@base)
+  def divide_by_x(x)
+    @value = (@value.to_i / x).to_s
     self
   end
+  def divide_by_2 = divide_by_x(2)
+  def divide_by_3 = divide_by_x(3)
 
-  def divide_by_3
-    @value = (@value.to_i(@base) / 3).to_s(@base)
+  def times_x(x)
+    @value = (@value.to_i * x).to_s
     self
   end
-
-  def times_6
-    @value = (@value.to_i(@base) * 6).to_s(@base)
-    self
-  end
-
-  def times_9
-    @value = (@value.to_i(@base) * 9).to_s(@base)
-    self
-  end
+  def times_6 = times_x(6)
+  def times_9 = times_x(9)
 
   def replace_0_with_5
     @value = @value.gsub('0', '5')
@@ -78,23 +72,53 @@ end
 
 assert_equal("Microwave.new(1).to_i", 1)
 assert_equal("Microwave.new(1).to_s", '1')
-assert_equal("Microwave.new(8).octal.to_i", 8)
+assert_equal("Microwave.new(8).octal.to_i", 10)
 assert_equal("Microwave.new(8).octal.to_s", '10')
 assert_equal("Microwave.new(2).push_1.to_s", '21')
 assert_equal("Microwave.new(7).push_1.to_s", '71')
 assert_equal("Microwave.new(3).push_8.to_s", '38')
-assert_equal("Microwave.new(3).octal.push_8.to_s", '40')
+assert_equal("Microwave.new(3).octal.push_8.to_s", '38')
 assert_equal("Microwave.new(123).bksp.to_s", '12')
 assert_equal("Microwave.new(121).divide_by_3.to_s", '40')
 assert_equal("Microwave.new(3).times_6.to_s", '18')
-assert_equal("Microwave.new(3).octal.times_6.to_s", '22')
+assert_equal("Microwave.new(3).octal.times_6.to_s", '18')
 assert_equal("Microwave.new(3).times_9.to_s", '27')
-assert_equal("Microwave.new(3).octal.times_9.to_s", '33')
+assert_equal("Microwave.new(3).octal.times_9.to_s", '27')
 assert_equal("Microwave.new(1020304).replace_0_with_5.to_s", '1525354')
 assert_equal("Microwave.new(123123).replace_1_with_9.to_s", '923923')
 assert_equal("Microwave.new(8).octal.to_s", '10')
-assert_equal("Microwave.new(8).octal.octal.to_s", '10')
+assert_equal("Microwave.new(8).octal.octal.to_s", '12')
 assert_equal("Microwave.new(8).push_1.push_8.times_6.to_s", '4908')
+
+assert_equal("Microwave.new.replace_0_with_5.to_s", '5')
+assert_equal("Microwave.new.push_1.replace_0_with_5.to_s", '1')
+assert_equal("Microwave.new.push_8.replace_0_with_5.to_s", '8')
+assert_equal("Microwave.new.replace_0_with_5.push_1.to_s", '51')
+assert_equal("Microwave.new.replace_0_with_5.push_8.to_s", '58')
+
+assert_equal("Microwave.new.push_9.octal.bksp.to_i", 1)
+assert_equal("Microwave.new.push_9.divide_by_2.divide_by_2.to_s", '2')
+assert_equal("Microwave.new.push_9.divide_by_2.to_i", 4)
+assert_equal("Microwave.new.push_9.octal.divide_by_2.to_i", 5)
+assert_equal("Microwave.new.push_9.times_9.bksp.to_i", 8)
+assert_equal("Microwave.new.push_9.to_s", '9')
+assert_equal("Microwave.new.push_9.octal.to_s", '11')
+assert_equal("Microwave.new.push_9.octal.octal.to_s", '13')
+assert_equal("Microwave.new.push_9.divide_by_2.times_9.to_i", 36)
+assert_equal("Microwave.new.push_9.times_9.divide_by_2.to_i", 40)
+assert_equal("Microwave.new.push_9.push_9.divide_by_2.to_i", 49)
+assert_equal("Microwave.new.push_9.times_9.to_i", 81)
+assert_equal("Microwave.new.push_9.times_9.replace_1_with_9.to_i", 89)
+assert_equal("Microwave.new.push_9.push_9.to_i", 99)
+assert_equal("Microwave.new.push_9.octal.push_9.to_s", '119')
+assert_equal("Microwave.new.push_9.times_9.octal.to_s", '121')
+assert_equal("Microwave.new.push_9.push_9.octal.to_s", '143')
+assert_equal("Microwave.new.push_9.times_9.times_9.to_i", 729)
+assert_equal("Microwave.new.push_9.times_9.push_9.to_i", 819)
+assert_equal("Microwave.new.push_9.push_9.times_9.to_i", 891)
+assert_equal("Microwave.new.push_9.push_9.push_9.to_i", 999)
+assert_equal("Microwave.new(123).octal.to_s", '173')
+assert_equal("Microwave.new(123).octal.octal.to_s", '255')
 
 if $PROGRAM_NAME == __FILE__
 end
