@@ -65,6 +65,25 @@ testdata = <<~DATA
 8-3
 DATA
 
+def parse(string)
+  connections = []
+  string.lines.each { |line|
+    from_id, connected_to = line.strip.split('-')
+    from_id = from_id.to_i
+
+    to_ids = connected_to.split(',').map(&:to_i)
+    to_ids.each { |to_id|
+      connections << Edge.new(from: from_id, to: to_id)
+    }
+  }
+  connections
+end
+
+assert_equal("parse('1-2').map(&:to_s)", ["(1, 2)"])
+assert_equal("parse('1-2,3').map(&:to_s)", ["(1, 2)", "(1, 3)"])
+
+exit 1
+
 if $PROGRAM_NAME == __FILE__
   route = File.read("06_input.txt", chomp: true)
 
