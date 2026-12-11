@@ -53,6 +53,27 @@ assert_equal("$test_node_1.connected_to(edge: $test_edge, direction: :up)", true
 assert_equal("$test_node_1.to_s", '(id: 1, up: 2, down: , left: , right: )')
 assert_equal("$test_node_1.connected_to(edge: $test_edge, direction: :up)", false)
 
+class Grid
+  def initialize(edges:)
+    @edges = edges
+    @nodes = {}
+    @create_nodes
+  end
+
+  def create_nodes
+    @edges.each { |edge|
+      @nodes[edge.from] ||= Node.new(id: edge.from)
+      @nodes[edge.to] ||= Node.new(id: edge.to)
+    }
+
+    @nodes
+  end
+end
+
+edges = [Edge.new(from: 1, to: 2), Edge.new(from: 1, to: 2)]
+$test_grid = Grid.new(edges:)
+assert_equal("$test_grid.create_nodes.keys", [1, 2])
+
 exit 1
 
 testdata = <<~DATA
