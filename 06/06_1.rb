@@ -24,6 +24,35 @@ end
 assert_equal("Edge.new(from: 1, to: 2).to_s", '(1, 2)')
 assert_equal("Edge.new(from: 2, to: 1).to_s", '(1, 2)')
 
+class Node
+  attr_accessor :id, :up, :down, :left, :right
+
+  def initialize(id:)
+    @id = id
+  end
+
+  def connected_to(edge:, direction:)
+    return false if self.send(direction)
+
+    to_id = edge.from == @id ? edge.to : edge.from
+    self.send("#{direction}=", to_id)
+
+    true
+  end
+
+  def to_s
+    "(id: #{@id}, up: #{@up}, down: #{@down}, left: #{left}, right: #{@down})"
+  end
+end
+
+$test_node_1 = Node.new(id: 1)
+$test_node_2 = Node.new(id: 2)
+$test_edge = Edge.new(from: 1, to: 2)
+assert_equal("$test_node_1.to_s", '(id: 1, up: , down: , left: , right: )')
+assert_equal("$test_node_1.connected_to(edge: $test_edge, direction: :up)", true)
+assert_equal("$test_node_1.to_s", '(id: 1, up: 2, down: , left: , right: )')
+assert_equal("$test_node_1.connected_to(edge: $test_edge, direction: :up)", false)
+
 exit 1
 
 testdata = <<~DATA
