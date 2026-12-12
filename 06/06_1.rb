@@ -100,6 +100,17 @@ class Grid
     }
     distances
   end
+
+  def center
+    # calculate the center as the node that has the same distance from
+    # all 4 corner nodes
+    corner_nodes
+      .map { calculate_distances(from: _1) }
+      .map(&:to_a)
+      .reduce(&:&)
+      .flatten
+      .first
+  end
 end
 
 edges = [Edge.new(from: 1, to: 2), Edge.new(from: 1, to: 2)]
@@ -151,6 +162,9 @@ $test_grid = Grid.new(edges: parse(testdata))
 assert_equal("$test_grid.calculate_distances(from: 1)[6]", 1)
 assert_equal("$test_grid.calculate_distances(from: 1)[9]", 2)
 assert_equal("$test_grid.calculate_distances(from: 1)[7]", 3)
+
+assert_equal("$test_grid_3x3.center", 5)
+assert_equal("$test_grid.center", 6)
 
 exit 1
 
