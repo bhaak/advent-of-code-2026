@@ -25,10 +25,11 @@ assert_equal("Edge.new(from: 1, to: 2).to_s", '(1, 2)')
 assert_equal("Edge.new(from: 2, to: 1).to_s", '(1, 2)')
 
 class Node
-  attr_accessor :id, :up, :down, :left, :right
+  attr_accessor :id, :up, :down, :left, :right, :nodes
 
   def initialize(id:)
     @id = id
+    @nodes = []
   end
 
   def connected_to(edge:, direction:)
@@ -38,6 +39,10 @@ class Node
     self.send("#{direction}=", to_id)
 
     true
+  end
+
+  def add_node(id:)
+    @nodes << id
   end
 
   def to_s
@@ -57,24 +62,36 @@ class Grid
   def initialize(edges:)
     @edges = edges
     @nodes = {}
-    @create_nodes
+    create_nodes
   end
 
   def create_nodes
     @edges.each { |edge|
       @nodes[edge.from] ||= Node.new(id: edge.from)
+      @nodes[edge.from].add_node(id: edge.to)
+
       @nodes[edge.to] ||= Node.new(id: edge.to)
+      @nodes[edge.to].add_node(id: edge.from)
     }
 
     @nodes
   end
+
+  def corner_nodes
+    return @corner_nodes if @corner_nodes
+
+    @edges.flat_map { [_1.from, _1.to] }
+      .tally
+      .select { |_, count| count == 2 }
+      .keys
+      .sort
+  end
+
 end
 
 edges = [Edge.new(from: 1, to: 2), Edge.new(from: 1, to: 2)]
 $test_grid = Grid.new(edges:)
 assert_equal("$test_grid.create_nodes.keys", [1, 2])
-
-exit 1
 
 testdata = <<~DATA
 7-8
@@ -102,6 +119,13 @@ end
 
 assert_equal("parse('1-2').map(&:to_s)", ["(1, 2)"])
 assert_equal("parse('1-2,3').map(&:to_s)", ["(1, 2)", "(1, 3)"])
+
+# 1 2 3
+# 4 5 6
+# 7 8 9
+$test_3x3 = "1-2,4\n2-3,5\n3-6\n4-5,7\n5-6,8\n6-9\n7-8\n8-9"
+$test_grid_3x3 = Grid.new(edges: parse($test_3x3))
+assert_equal("$test_grid_3x3.corner_nodes", [1, 3, 7, 9])
 
 exit 1
 
