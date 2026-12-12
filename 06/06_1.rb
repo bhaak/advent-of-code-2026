@@ -87,12 +87,28 @@ class Grid
       .sort
   end
 
+  def calculate_distances(from:, distance: 0, distances: { from => 0})
+    @nodes[from].nodes.each { |node|
+      old_distance = distances[node] || 1_000
+      new_distance = distance + 1
+      if old_distance > new_distance
+        distances[node] = new_distance
+        calculate_distances(from: node,
+                            distance: distances[node],
+                            distances:)
+      end
+    }
+    distances
+  end
 end
 
 edges = [Edge.new(from: 1, to: 2), Edge.new(from: 1, to: 2)]
 $test_grid = Grid.new(edges:)
 assert_equal("$test_grid.create_nodes.keys", [1, 2])
 
+# 4 9 2
+# 1 6 5
+# 3 8 7
 testdata = <<~DATA
 7-8
 6-9,8
@@ -126,6 +142,15 @@ assert_equal("parse('1-2,3').map(&:to_s)", ["(1, 2)", "(1, 3)"])
 $test_3x3 = "1-2,4\n2-3,5\n3-6\n4-5,7\n5-6,8\n6-9\n7-8\n8-9"
 $test_grid_3x3 = Grid.new(edges: parse($test_3x3))
 assert_equal("$test_grid_3x3.corner_nodes", [1, 3, 7, 9])
+
+assert_equal("$test_grid_3x3.calculate_distances(from: 1)[1]", 0)
+assert_equal("$test_grid_3x3.calculate_distances(from: 1)[5]", 2)
+assert_equal("$test_grid_3x3.calculate_distances(from: 1)[9]", 4)
+
+$test_grid = Grid.new(edges: parse(testdata))
+assert_equal("$test_grid.calculate_distances(from: 1)[6]", 1)
+assert_equal("$test_grid.calculate_distances(from: 1)[9]", 2)
+assert_equal("$test_grid.calculate_distances(from: 1)[7]", 3)
 
 exit 1
 
