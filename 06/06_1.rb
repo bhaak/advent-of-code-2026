@@ -166,10 +166,8 @@ assert_equal("$test_grid.calculate_distances(from: 1)[7]", 3)
 assert_equal("$test_grid_3x3.center", 5)
 assert_equal("$test_grid.center", 6)
 
-exit 1
-
 if $PROGRAM_NAME == __FILE__
-  route = File.read("06_input.txt", chomp: true)
-
-  puts "Result: #{}"
+  data = File.read("06_input.txt", chomp: true)
+  grid = Grid.new(edges: parse(data))
+  puts "Result: #{grid.center}"
 end
